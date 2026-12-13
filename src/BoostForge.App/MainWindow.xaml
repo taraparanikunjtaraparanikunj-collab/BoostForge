@@ -1,0 +1,47 @@
+<Window x:Class="BoostForge.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BoostForge" Height="800" Width="1240" MinHeight="640" MinWidth="1000"
+        Background="{StaticResource WindowBackground}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource PanelBackground}"
+                BorderBrush="{StaticResource PanelBorder}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="18,20,14,16">
+                    <TextBlock Text="BoostForge" FontSize="21" FontWeight="SemiBold" />
+                    <TextBlock Text="local game booster" Style="{StaticResource Muted}" Margin="0,2,0,0" />
+                </StackPanel>
+
+                <ListBox x:Name="Nav" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                         SelectionChanged="Nav_SelectionChanged" Margin="10,0">
+                    <ListBoxItem Content="Boost" />
+                    <ListBoxItem Content="Games" />
+                    <ListBoxItem Content="Network" />
+                    <ListBoxItem Content="System" />
+                    <ListBoxItem Content="Logs" />
+                    <ListBoxItem Content="Settings" />
+                </ListBox>
+
+                <StackPanel Grid.Row="2" Margin="18,0,14,18">
+                    <TextBlock x:Name="AdminText" Style="{StaticResource Muted}" />
+                    <TextBlock Text="No telemetry. Works offline." Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl x:Name="Host" Grid.Column="1" />
+    </Grid>
+</Window>
