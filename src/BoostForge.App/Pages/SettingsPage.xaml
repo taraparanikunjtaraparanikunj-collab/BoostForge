@@ -1,0 +1,51 @@
+<UserControl x:Class="BoostForge.App.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="26,22,26,26" MaxWidth="980" HorizontalAlignment="Left">
+
+            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,16"
+                       Text="BoostForge works fully offline. It sends no data anywhere and has no telemetry." />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Data" Style="{StaticResource SectionTitle}" />
+                    <TextBlock x:Name="DataPathText" FontFamily="Consolas" FontSize="12" Margin="0,0,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Open data folder" Click="OpenFolderButton_Click" />
+                        <Button Content="Open crash reports" Click="OpenCrashButton_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="SavedText" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Restore" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource Muted}"
+                               Text="Restore puts back every saved old value: power plan, registry values and DNS. The state file is read from disk, so it also works after a reboot. If Windows blocks a value, the app shows it as failed and keeps the record." />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Restore everything now" Style="{StaticResource PrimaryButton}" Click="RestoreButton_Click" />
+                        <Button Content="Refresh" Click="RefreshButton_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="RestoreText" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Limits" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource Muted}"
+                               Text="BoostForge never installs drivers, never touches Windows Defender, never stops Windows services, and never shows an FPS number. It only shows what it measured." />
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                               Text="Manual restore: open Device Manager or Settings for the power plan, or run Registry Editor and check the values listed on the Logs page. Every old value is in state.json under the same target names." />
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                               Text="System Restore points made by BoostForge can be used from Windows System Restore. Windows may skip a restore point if one was made in the last 24 hours." />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

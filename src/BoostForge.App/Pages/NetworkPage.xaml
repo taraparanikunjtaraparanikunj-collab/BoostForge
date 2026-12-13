@@ -1,0 +1,63 @@
+<UserControl x:Class="BoostForge.App.Pages.NetworkPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:BoostForge.App.Ui">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="26,22,26,26" MaxWidth="980" HorizontalAlignment="Left">
+
+            <TextBlock Text="Network" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,16"
+                       Text="Ping, jitter and packet loss to the hosts you choose. The chart shows the last 10 minutes." />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Hosts" Style="{StaticResource SectionTitle}" />
+                    <ListBox x:Name="HostList" Height="90" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBox x:Name="AddHostBox" Width="200" Margin="0,0,8,0" />
+                        <Button Content="Add host" Click="AddHostButton_Click" />
+                        <Button Content="Remove selected" Click="RemoveHostButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Live measurements" Style="{StaticResource SectionTitle}" />
+                    <TextBlock x:Name="MetricsText" FontFamily="Consolas" FontSize="12.5" LineHeight="20" Margin="0,0,0,10" />
+                    <ui:LineChart x:Name="JitterChart" Height="170" />
+                    <TextBlock x:Name="WarningText" Foreground="{StaticResource Warn}" Margin="0,10,0,0" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Jitter warning limit (ms)" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBox x:Name="JitterLimitBox" Grid.Column="1" Width="80" Margin="0,0,8,0" />
+                        <Button Grid.Column="2" Content="Save limit" Click="SaveLimitButton_Click" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0"
+                               Text="A warning shows after 3 samples in a row above the limit. Jitter is the mean absolute difference between consecutive ping times." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="DNS" Style="{StaticResource SectionTitle}" />
+                    <TextBlock x:Name="DnsCurrentText" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox x:Name="DnsCombo" MinWidth="200" Margin="0,0,8,0" />
+                        <Button Content="Apply DNS" Click="ApplyDnsButton_Click" />
+                        <Button Content="Revert DNS" Click="RevertDnsButton_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="DnsResultText" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0"
+                               Text="DNS changes are saved with the old servers first, so Revert puts the previous servers back exactly. IPv4 only." />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

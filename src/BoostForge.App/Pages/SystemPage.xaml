@@ -1,0 +1,66 @@
+<UserControl x:Class="BoostForge.App.Pages.SystemPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="26,22,26,26" MaxWidth="980" HorizontalAlignment="Left">
+
+            <TextBlock Text="System" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,16"
+                       Text="Live values from Windows performance counters and the memory status API." />
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="CPU" Style="{StaticResource Muted}" />
+                        <TextBlock x:Name="CpuText" Style="{StaticResource Metric}" Text="--" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="GPU" Style="{StaticResource Muted}" />
+                        <TextBlock x:Name="GpuText" Style="{StaticResource Metric}" Text="--" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="RAM" Style="{StaticResource Muted}" />
+                        <TextBlock x:Name="RamText" Style="{StaticResource Metric}" Text="--" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="DetailText" FontFamily="Consolas" FontSize="12.5" LineHeight="20" />
+                    <TextBlock x:Name="GpuNoteText" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                    <TextBlock x:Name="TemperatureText" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Top 5 by CPU" Style="{StaticResource SectionTitle}" />
+                        <ListBox x:Name="TopCpuList" Height="170" FontFamily="Consolas" FontSize="12" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Top 5 by RAM" Style="{StaticResource SectionTitle}" />
+                        <ListBox x:Name="TopRamList" Height="170" FontFamily="Consolas" FontSize="12" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
