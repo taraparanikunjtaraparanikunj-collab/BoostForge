@@ -1,0 +1,71 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APP_VERSION: "0.1.0"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Unit tests (core library, no Windows APIs)
+        run: dotnet test tests/BoostForge.Core.Tests/BoostForge.Core.Tests.csproj -c Release --logger "console;verbosity=normal"
+
+      - name: Publish app (self-contained win-x64)
+        run: dotnet publish src/BoostForge.App/BoostForge.App.csproj -c Release -r win-x64 --self-contained true -p:Version=${{ env.APP_VERSION }} -o publish
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          if (-not (Test-Path $iscc)) { throw "Inno Setup compiler not found." }
+          & $iscc "/DAppVersion=${{ env.APP_VERSION }}" "/DSourceDir=$PWD\publish" "installer\BoostForge.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          $setup = "installer\output\BoostForge-Setup-${{ env.APP_VERSION }}.exe"
+          if (-not (Test-Path $setup)) { throw "Installer was not created: $setup" }
+          Get-Item $setup | Format-List Name, Length
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoostForge-Setup
+          path: installer/output/BoostForge-Setup-${{ env.APP_VERSION }}.exe
+
+      - name: Create release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}-${{ github.run_number }}
+          name: BoostForge ${{ env.APP_VERSION }} (build ${{ github.run_number }})
+          body: |
+            Windows 10/11 installer for BoostForge.
+
+            The app makes reversible changes: power plan, Game DVR registry values,
+            animations and transparency, GPU preference, DNS. Restore puts every saved
+            old value back. No FPS number is shown.
+
+            Start the installer, then start BoostForge from the Start menu.
+            Windows asks for administrator rights.
+          files: installer/output/BoostForge-Setup-${{ env.APP_VERSION }}.exe
