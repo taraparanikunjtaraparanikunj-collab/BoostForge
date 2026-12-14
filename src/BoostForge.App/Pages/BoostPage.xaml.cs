@@ -37,6 +37,7 @@ public partial class BoostPage : UserControl, IRefreshable
         GameDvrCheck.IsChecked = settings.DisableGameDvr;
         AnimationsCheck.IsChecked = settings.DisableAnimations;
         TransparencyCheck.IsChecked = settings.DisableTransparency;
+        CleanRamCheck.IsChecked = settings.CleanRam;
 
         DnsCombo.ItemsSource = DnsPresets.Modes;
         DnsCombo.SelectedItem = DnsPresets.Modes.FirstOrDefault(m =>
@@ -157,6 +158,7 @@ public partial class BoostPage : UserControl, IRefreshable
                 DisableGameDvr = settings.DisableGameDvr,
                 DisableAnimations = settings.DisableAnimations,
                 DisableTransparency = settings.DisableTransparency,
+                CleanRam = settings.CleanRam,
                 DnsMode = settings.DnsMode,
                 DnsAdapterId = _services.DnsSettings.GetPrimaryAdapter()?.Id ?? DnsService.PrimaryAdapter,
                 GameExecutablePath = settings.LastGameExecutable,
@@ -216,6 +218,7 @@ public partial class BoostPage : UserControl, IRefreshable
         settings.DisableGameDvr = GameDvrCheck.IsChecked == true;
         settings.DisableAnimations = AnimationsCheck.IsChecked == true;
         settings.DisableTransparency = TransparencyCheck.IsChecked == true;
+        settings.CleanRam = CleanRamCheck.IsChecked == true;
         settings.DnsMode = DnsCombo.SelectedItem as string ?? DnsPresets.KeepMode;
         settings.BackgroundApps = AppList.SelectedItems.Cast<object>().Select(o => o.ToString()!).ToList();
 
@@ -237,7 +240,7 @@ public partial class BoostPage : UserControl, IRefreshable
             .Select(step => $"[{step.Status}] {step.Title} | {step.Message}")
             .ToList();
 
-        if (steps.Count > 0 && StepsList.Items.Count > 0)
+        if (steps.Count > 0)
         {
             StepsList.ScrollIntoView(StepsList.Items[0]);
         }
