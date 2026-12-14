@@ -21,6 +21,8 @@
                               Content="Turn Windows animations off" />
                     <CheckBox x:Name="TransparencyCheck"
                               Content="Turn Windows transparency off" />
+                    <CheckBox x:Name="CleanRamCheck"
+                              Content="Clean RAM (empty working sets of your apps) - experimental, may not improve FPS" />
 
                     <Grid Margin="0,8,0,8">
                         <Grid.ColumnDefinitions>
