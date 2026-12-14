@@ -31,6 +31,7 @@ public sealed class AppSettings
     public bool DisableGameDvr { get; set; } = true;
     public bool DisableAnimations { get; set; } = true;
     public bool DisableTransparency { get; set; } = true;
+    public bool CleanRam { get; set; } = false;
     public string DnsMode { get; set; } = "Keep";
     public string? DnsAdapterId { get; set; }
     public List<string> BackgroundApps { get; set; } = new();
