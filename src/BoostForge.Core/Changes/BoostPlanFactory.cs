@@ -32,6 +32,7 @@ public sealed class BoostRequest
     public string? GameExecutablePath { get; init; }
     public GamePriority Priority { get; init; } = GamePriority.High;
     public List<string> BackgroundApps { get; init; } = new();
+    public bool CleanRam { get; init; } = false;
 }
 
 public static class PowerPlanIds
