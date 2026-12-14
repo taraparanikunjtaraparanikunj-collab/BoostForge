@@ -19,6 +19,7 @@ public sealed class BoostEngine
     private readonly IAdminService _admin;
     private readonly IClock _clock;
     private readonly IAppLogger _log;
+    private readonly IRamCleanupService? _ramCleanup;
 
     public BoostEngine(
         ISettingStore store,
@@ -27,7 +28,8 @@ public sealed class BoostEngine
         IRestorePointService restorePoints,
         IAdminService admin,
         IClock clock,
-        IAppLogger log)
+        IAppLogger log,
+        IRamCleanupService? ramCleanup = null)
     {
         _store = store;
         _processes = processes;
@@ -36,6 +38,7 @@ public sealed class BoostEngine
         _admin = admin;
         _clock = clock;
         _log = log;
+        _ramCleanup = ramCleanup;
     }
 
     public BoostReport Boost(BoostRequest request)
@@ -85,6 +88,7 @@ public sealed class BoostEngine
 
         AddBackgroundAppSteps(plan, state, report);
         AddPriorityStep(plan, report);
+        AddRamCleanupStep(request, report);
 
         state.IsBoosted = state.Changes.Any(c => c.Status == ChangeStatus.Applied);
         state.LastBoostUtc = _clock.UtcNow;
@@ -202,6 +206,32 @@ public sealed class BoostEngine
         else
         {
             report.Steps.Add(ChangeResult.Skipped("Game priority", message));
+        }
+    }
+
+    private void AddRamCleanupStep(BoostRequest request, BoostReport report)
+    {
+        if (!request.CleanRam)
+        {
+            return;
+        }
+
+        if (_ramCleanup is null)
+        {
+            report.Steps.Add(ChangeResult.Skipped("Clean RAM",
+                "RAM cleanup is not available on this build."));
+            return;
+        }
+
+        try
+        {
+            var count = _ramCleanup.Clean(out var message);
+            report.Steps.Add(ChangeResult.Info("Clean RAM",
+                $"{message} Note: RAM cleanup is experimental and may not improve FPS."));
+        }
+        catch (Exception ex)
+        {
+            report.Steps.Add(ChangeResult.Failed("Clean RAM", ex.Message));
         }
     }
 }
