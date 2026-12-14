@@ -23,13 +23,14 @@ public sealed class AppServices : IDisposable
         Settings = new WindowsSettingStore(Registry, Power, DnsSettings);
 
         Processes = new ProcessController();
+        RamCleanup = new RamCleanupService();
         RestorePoints = new RestorePointService();
         Events = new EventLogService();
         Monitor = new SystemMonitorService();
         Scanner = new GameScanner();
         Probe = new NetworkProbe();
 
-        Engine = new BoostEngine(Settings, Processes, State, RestorePoints, Admin, Clock, Log);
+        Engine = new BoostEngine(Settings, Processes, State, RestorePoints, Admin, Clock, Log, RamCleanup);
         Dns = new DnsChangeManager(Settings, State, Admin, Clock, Log);
         CrashGuard = new CrashGuardService(Events, Log, Clock);
     }
@@ -43,6 +44,7 @@ public sealed class AppServices : IDisposable
     public DnsService DnsSettings { get; }
     public ISettingStore Settings { get; }
     public IProcessController Processes { get; }
+    public IRamCleanupService RamCleanup { get; }
     public IRestorePointService RestorePoints { get; }
     public IEventLogService Events { get; }
     public SystemMonitorService Monitor { get; }
