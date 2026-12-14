@@ -108,6 +108,12 @@ public sealed class SystemSnapshot
     public string? TemperatureNote { get; init; }
 }
 
+public interface IRamCleanupService
+{
+    /// <summary>Empties working sets of user processes. Returns how many were trimmed.</summary>
+    int Clean(out string message);
+}
+
 public interface ISystemMonitor
 {
     SystemSnapshot Sample();
